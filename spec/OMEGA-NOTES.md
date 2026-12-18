@@ -87,6 +87,13 @@ const session = await supervisor.wait(started.id);   // session.status, session.
   **not** killed with it; that is why Alibi runs Tirion through `src/world/worker-shim.ts`.
 - `supervisor.sweepStaleSessions(reason)` marks sessions left by a dead process; call it at start.
   `supervisor.dispose()` at the end.
+- **A killed process can leave the session store locked.** `FileSubagentSessionStore` takes its lock
+  by making the directory `<file>.lock` and then writing `owner.json` into it. A process killed
+  between the two leaves a lock with no owner, which the store treats as held until it is 30 seconds
+  old, while a caller gives up after 5: `Timed out acquiring subagent session store lock`. Found by
+  cutting the power three times in a row in a test. The workflow run store and the trace sink use a
+  newer lock (built under a staging name with its owner inside, then renamed) and do not have this
+  gap. Alibi removes leftover `<file>.lock` directories when a crew takes over a shift (T19).
 
 ## File stores
 

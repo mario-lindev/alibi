@@ -254,6 +254,7 @@ The names of the tests, as an outline. The test files themselves are the referen
 - **pulling the plug from outside**
   - kill -9 while Tirion is mid-job: the same Tirion session is resumed, not started over
   - three power cuts in one shift are all survived
+  - a lock that a killed crew left on Omega's files does not keep the next crew out
   - a polite stop is recorded as a pause, and the next start carries on from there
 - **a repository that lives under the home directory**
   - is worked, killed, resumed and finished like any other, and its record writes the home directory as ~

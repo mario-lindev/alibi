@@ -118,12 +118,21 @@ Omega's checkpointer covers the other half: a workflow step that finished is not
 step that was in flight is run again from its saved inputs. Because the in-flight step re-runs, its
 side effects must be safe to reach twice, and the protocol above makes them so.
 
+One more thing can be left behind by a kill: a lock. Omega guards each of its files with a lock
+directory (`<file>.lock`). A crew killed between making the session store's lock and writing who
+holds it leaves a lock that Omega treats as held for the next 30 seconds, and every Tirion run in
+that time fails. So the crew that takes over a shift, once it holds the shift's own lock and is
+therefore the only one there, removes the lock directories it finds in the shift's two folders
+before it touches a store. This was found by a test that cuts the power three times in a row.
+
 ## The crash drill
 
 `ALIBI_CHAOS=<point>` makes the crew send itself SIGKILL the first time it reaches a named point,
 once. Points are `step:<node>` (a workflow step is about to run) and `effect:<key prefix>` (a side
 effect has happened and its receipt is not written yet: the worst moment to die). The end-to-end
 tests use this to kill the crew at fourteen points and then check the remote and the pull requests.
+Three more tests kill it from outside at moments nobody chose: once while Tirion is mid-job, three
+times in quick succession, and once with the whole world placed under the home directory.
 
 ## The audit
 

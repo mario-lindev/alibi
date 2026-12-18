@@ -91,6 +91,16 @@ the tests pass one), `options.clock` the clock, and `options.onLine` hears every
 3. Take the crew lock, `<workDir>/crew.lock`, holding `{ pid }`. If it names another process that
    is alive, throw `another crew (pid <n>) is already working this shift`. A lock left by a dead
    process is simply taken over.
+
+   Then clear what a killed crew may have left on Omega's files: remove every **directory** whose
+   name ends in `.lock` directly inside `world.workDir` and directly inside `world.runDir`
+   (recursively, ignoring one that is already gone). Omega guards each file store with a lock
+   directory `<file>.lock`; a crew killed between making the session store's lock and writing who
+   holds it leaves a lock that Omega treats as held until it is 30 seconds old, and every Tirion
+   run in that time fails with `Timed out acquiring subagent session store lock`. This crew holds
+   the crew lock, so nobody else is working the shift and any such directory is a dead crew's.
+   `crew.lock` itself is a file and is not touched. This happens before the crew is built, so
+   before any store is used.
 4. Build the crew: wrap the brain (`options.brain`, else `buildBrain(config, world.tirionBin, world.workDir)`)
    in `neverFailing`, whose failure callback writes a `model.unavailable` receipt for that agent:
    `the model did not answer (<first 200 characters>); using the deterministic default`, data

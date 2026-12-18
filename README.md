@@ -116,6 +116,9 @@ ledger for everything else:
   receipt says so, and `alibi verify` counts it. The ledger never claims more than it knows.
 - A Tirion run that was cut off is resumed in the same Tirion session, not started over. A worker
   left behind by the dead crew is stopped first, so two agents never edit the same worktree.
+- A lock the dead crew left on Omega's files is cleared by the crew that takes over. Without that,
+  a kill at the wrong instant made every Tirion run fail for the next half minute; a test that
+  cuts the power three times in a row found it.
 
 Try it:
 

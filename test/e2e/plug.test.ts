@@ -5,7 +5,7 @@
  * and nothing was done twice.
  */
 import assert from "node:assert/strict";
-import { existsSync, mkdtempSync, readdirSync, realpathSync, rmSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, realpathSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, test } from "node:test";
@@ -58,12 +58,18 @@ function tirionLaunches(sim: SimWorld): number[] {
 
 const ofKind = (receipts: readonly Receipt[], kind: string): Receipt[] => receipts.filter((receipt) => receipt.kind === kind);
 
+/** How every case ended and the end of the shift's log: what a failed check needs to show to be understood. */
+function howItWent(shift: SimShift): string {
+  const cases = shift.facts.cases.map((file) => `${file.outcome}: ${file.title} (${file.reason})`);
+  return [...cases, "", ...readText(join(shift.sim.runDir, "shift.log")).split("\n").slice(-60)].join("\n");
+}
+
 /** The checks every interrupted shift must pass, whatever the moment it was killed at. */
 async function assertFinishedOnce(shift: SimShift, jobs: number): Promise<void> {
   assert.equal(shift.code, EXIT_DONE, readText(join(shift.sim.runDir, "shift.log")).split("\n").slice(-12).join("\n"));
   const checks = audit(shift.receipts);
   assert.ok(auditPassed(checks), JSON.stringify(checks.filter((check) => !check.ok)));
-  assert.equal(shift.facts.totals.merged, jobs);
+  assert.equal(shift.facts.totals.merged, jobs, howItWent(shift));
   const prs = pullRequests(shift.sim);
   assert.equal(prs.length, jobs, "one pull request per job, never a duplicate");
   assert.ok(prs.every((pr) => pr.state === "MERGED"));
@@ -178,6 +184,24 @@ describe("pulling the plug from outside", () => {
       await assertFinishedOnce(shift, 2);
       assert.equal(ofKind(shift.receipts, "crash.detected").length, 3);
       assert.equal(shift.facts.interruptions.length, 3);
+    } finally {
+      await closeSim(sim);
+    }
+  });
+
+  test("a lock that a killed crew left on Omega's files does not keep the next crew out", async () => {
+    const sim = await simWorld({ config: TWO_JOBS });
+    try {
+      // What a kill leaves behind when it lands between Omega making a store's lock directory and
+      // writing who holds it. Omega treats such a lock as held until it is 30 seconds old.
+      const workDir = workDirFor(sim.config, sim.runDir);
+      for (const left of [join(workDir, "tirion-sessions.json.lock"), join(workDir, "omega-checkpoints.json.lock"), join(sim.runDir, "omega-trace.json.lock")]) {
+        mkdirSync(left, { recursive: true });
+      }
+      const shift = readShift(sim, await superviseSim(sim));
+      await assertFinishedOnce(shift, 2);
+      assert.deepEqual(ofKind(shift.receipts, "effect.failed").map((receipt) => receipt.data.error), [], "no Tirion run was lost to the lock");
+      assert.deepEqual(readdirSync(workDir).filter((name) => name.endsWith(".lock") && name !== "crew.lock"), []);
     } finally {
       await closeSim(sim);
     }

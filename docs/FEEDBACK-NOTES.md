@@ -35,6 +35,18 @@ What cost time
 - Omega's own scheduling did not fit "start every night at ten on this machine", so the nightly
   start is cron or launchd.
 
+A bug worth reporting
+
+- `FileSubagentSessionStore` can be left locked by a `kill -9`. It takes its lock with `mkdir
+  <file>.lock` and then writes `owner.json` inside. A process killed between those two steps leaves
+  a lock with no owner record; the store treats it as held until it is 30 seconds old, and callers
+  time out after 5 seconds with `Timed out acquiring subagent session store lock`. For half a
+  minute after such a kill every subagent run fails. A test that cuts the power three times in
+  quick succession hit it about once in six runs. `file-store-lock.js` in the same package already
+  has the fix (the lock is built under a staging name, owner included, and renamed into place);
+  the session store has its own older copy. Alibi works around it by clearing leftover lock
+  directories when a crew takes over a shift.
+
 ## Tirion
 
 No model was connected to Tirion while the specification was written, so everything below is about

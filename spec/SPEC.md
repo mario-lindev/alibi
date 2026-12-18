@@ -181,6 +181,11 @@ workflow on the same thread id; Omega skips finished steps and re-runs the one t
 That step reaches its side effects again, and `Effects.run` makes each of them safe to reach twice.
 The crash drill (`src/shift/chaos.ts`) and `test/e2e/plug.test.ts` are the proof.
 
+A kill can also leave a lock on one of Omega's files (a directory `<file>.lock`), and Omega's
+session store treats one without an owner record as held for 30 seconds. The crew that takes over
+a shift holds the crew lock, so it is alone there: it removes the lock directories it finds in the
+shift's working directory and run directory before it uses any store (T19).
+
 A power cut in the middle of a write leaves a partial last line in `ledger.jsonl`; the crew cuts
 it off when it reopens the ledger. Any other damage (a line that is not a receipt, a chain that
 does not link) makes the crew refuse to start: the ledger is what tells it what is already done,

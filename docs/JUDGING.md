@@ -42,7 +42,7 @@ merged until SonarQube passes it.* That sentence is the `alibi-job` workflow:
 
 | Worry | Answer | Proof |
 | --- | --- | --- |
-| It dies at 3 a.m. | Supervisor restarts it; it resumes from the checkpoint and the ledger. | `test/e2e/plug.test.ts`: killed at 14 chosen points, killed while Tirion is mid-job, three power cuts in one shift. `test/e2e/cli.test.ts`: the supervisor killed too |
+| It dies at 3 a.m. | Supervisor restarts it; it resumes from the checkpoint and the ledger. | `test/e2e/plug.test.ts`: killed at 14 chosen points, killed while Tirion is mid-job, three power cuts in one shift, a lock left behind by a dead crew, a repository that lives under the home directory. `test/e2e/cli.test.ts`: the supervisor killed too |
 | It does something twice | Intent → reconcile → perform → done for every side effect. The one kind that cannot be checked afterwards (a chat message) is recorded as possibly repeated. | `test/unit/effects.test.ts`, audit check 2 |
 | It merges something bad | The law, the target's tests and SonarQube all have to agree, for the same commit. | `test/e2e/shift.test.ts`, audit checks 3 and 4 |
 | The model has a bad night | Every decision has a deterministic default; work continues. | "with the model unreachable every decision falls back" |
