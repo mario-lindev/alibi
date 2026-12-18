@@ -1,0 +1,9 @@
+node_modules/
+coverage/
+.alibi/
+.omega/
+.env
+.DS_Store
+build/.tmp/
+# Simulated shifts are never a run log: see README, "Honesty rules".
+runs/sim-*/

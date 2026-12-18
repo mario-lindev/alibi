@@ -1,0 +1,15 @@
+{
+  "name": "paperboy",
+  "version": "1.0.0",
+  "description": "Sample target for Alibi: a tiny digest builder with seeded tech debt.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/digest.test.js test/format.test.js test/store.test.js",
+    "test:all": "node --test test/"
+  },
+  "dependencies": {
+    "left-pad-ish": "1.0.0",
+    "tiny-date": "2.1.0"
+  }
+}

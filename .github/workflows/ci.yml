@@ -1,0 +1,57 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # SonarQube needs the history to tell new code from old.
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Is the product built yet?
+        id: built
+        run: |
+          if [ -f src/cli.ts ]; then echo "yes=true" >> "$GITHUB_OUTPUT"; else echo "The implementation is not built yet (see build/STATUS.md)."; fi
+      - name: Type check
+        if: steps.built.outputs.yes == 'true'
+        run: npm run typecheck
+      - name: Lint with SonarSource's rules
+        run: npm run lint
+      - name: Tests with coverage
+        if: steps.built.outputs.yes == 'true'
+        env:
+          DO_NOT_TRACK: "1"
+        run: |
+          git config --global user.name "ci"
+          git config --global user.email "ci@example.invalid"
+          npm run test:coverage
+      - name: Is a SonarQube token configured?
+        id: sonar
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          if [ -n "$SONAR_TOKEN" ]; then echo "yes=true" >> "$GITHUB_OUTPUT"; else echo "No SONAR_TOKEN secret: skipping the scan."; fi
+      - name: SonarQube Cloud scan
+        if: steps.built.outputs.yes == 'true' && steps.sonar.outputs.yes == 'true'
+        uses: SonarSource/sonarqube-scan-action@v9
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

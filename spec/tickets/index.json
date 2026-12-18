@@ -1,0 +1,256 @@
+{
+  "tickets": [
+    {
+      "id": "01",
+      "title": "Shared types and utilities",
+      "file": "01-utilities.md",
+      "writes": [
+        "src/types.ts",
+        "src/util/hash.ts",
+        "src/util/fsx.ts",
+        "src/util/clock.ts",
+        "src/util/exec.ts"
+      ],
+      "tests": [
+        "test/unit/util.test.ts"
+      ]
+    },
+    {
+      "id": "02",
+      "title": "Configuration",
+      "file": "02-configuration.md",
+      "writes": [
+        "src/config.ts"
+      ],
+      "tests": [
+        "test/unit/config.test.ts"
+      ]
+    },
+    {
+      "id": "03",
+      "title": "The ledger",
+      "file": "03-ledger.md",
+      "writes": [
+        "src/ledger/ledger.ts"
+      ],
+      "tests": [
+        "test/unit/ledger.test.ts"
+      ]
+    },
+    {
+      "id": "04",
+      "title": "Repeat-safe side effects",
+      "file": "04-effects.md",
+      "writes": [
+        "src/ledger/effects.ts"
+      ],
+      "tests": [
+        "test/unit/effects.test.ts"
+      ]
+    },
+    {
+      "id": "05",
+      "title": "The law",
+      "file": "05-law.md",
+      "writes": [
+        "src/policy/law.ts"
+      ],
+      "tests": [
+        "test/unit/law.test.ts"
+      ]
+    },
+    {
+      "id": "06",
+      "title": "Shift state and the audit",
+      "file": "06-state-and-audit.md",
+      "writes": [
+        "src/shift/state.ts",
+        "src/ledger/audit.ts"
+      ],
+      "tests": [
+        "test/unit/state.test.ts",
+        "test/unit/audit.test.ts"
+      ]
+    },
+    {
+      "id": "07",
+      "title": "Housekeeping: exit codes, layout, store key, crash drill, lessons",
+      "file": "07-housekeeping.md",
+      "writes": [
+        "src/shift/exit.ts",
+        "src/shift/layout.ts",
+        "src/shift/storekey.ts",
+        "src/shift/chaos.ts",
+        "src/shift/lessons.ts"
+      ],
+      "tests": [
+        "test/unit/housekeeping.test.ts"
+      ]
+    },
+    {
+      "id": "08",
+      "title": "The git adapter",
+      "file": "08-git.md",
+      "writes": [
+        "src/world/git.ts"
+      ],
+      "tests": [
+        "test/unit/git.test.ts"
+      ]
+    },
+    {
+      "id": "09",
+      "title": "The GitHub adapter",
+      "file": "09-github.md",
+      "writes": [
+        "src/world/github.ts"
+      ],
+      "tests": [
+        "test/unit/github.test.ts"
+      ]
+    },
+    {
+      "id": "10",
+      "title": "The SonarQube adapter",
+      "file": "10-sonar.md",
+      "writes": [
+        "src/world/sonar.ts"
+      ],
+      "tests": [
+        "test/unit/sonar.test.ts"
+      ]
+    },
+    {
+      "id": "11",
+      "title": "Tirion as a worker, and running the target's tests",
+      "file": "11-tirion.md",
+      "writes": [
+        "src/world/tirion.ts",
+        "src/world/worker-shim.ts",
+        "src/world/checks.ts"
+      ],
+      "tests": [
+        "test/unit/tirion.test.ts",
+        "test/unit/checks.test.ts"
+      ]
+    },
+    {
+      "id": "12",
+      "title": "The crew and what it thinks with",
+      "file": "12-agents.md",
+      "writes": [
+        "src/agents/crew.ts",
+        "src/agents/models.ts"
+      ],
+      "tests": [
+        "test/unit/crew.test.ts",
+        "test/unit/models.test.ts"
+      ]
+    },
+    {
+      "id": "13",
+      "title": "Briefs and evidence",
+      "file": "13-brief-and-evidence.md",
+      "writes": [
+        "src/shift/evidence.ts",
+        "src/shift/brief.ts"
+      ],
+      "tests": [
+        "test/unit/evidence.test.ts",
+        "test/unit/brief.test.ts"
+      ]
+    },
+    {
+      "id": "14",
+      "title": "The scouts",
+      "file": "14-scouts.md",
+      "writes": [
+        "src/chores/scouts.ts"
+      ],
+      "tests": [
+        "test/unit/scouts.test.ts"
+      ]
+    },
+    {
+      "id": "15",
+      "title": "Report: facts and words",
+      "file": "15-report-facts.md",
+      "writes": [
+        "src/report/facts.ts",
+        "src/report/words.ts"
+      ],
+      "tests": [
+        "test/unit/facts.test.ts",
+        "test/unit/words.test.ts"
+      ]
+    },
+    {
+      "id": "16",
+      "title": "Report: comic, dashboard, files, chat",
+      "file": "16-report-rendering.md",
+      "writes": [
+        "src/report/comic.ts",
+        "src/report/dashboard.ts",
+        "src/report/publish.ts",
+        "src/report/notify.ts"
+      ],
+      "tests": [
+        "test/unit/comic.test.ts",
+        "test/unit/dashboard.test.ts",
+        "test/unit/publish.test.ts",
+        "test/unit/notify.test.ts"
+      ]
+    },
+    {
+      "id": "17",
+      "title": "The world and the workflow steps",
+      "file": "17-world-and-steps.md",
+      "writes": [
+        "src/shift/world.ts",
+        "src/shift/steps.ts"
+      ],
+      "tests": []
+    },
+    {
+      "id": "18",
+      "title": "The four workflows",
+      "file": "18-workflows.md",
+      "writes": [
+        "src/shift/plan-workflow.ts",
+        "src/shift/job-workflow.ts",
+        "src/shift/triage-workflow.ts",
+        "src/shift/report-workflow.ts"
+      ],
+      "tests": [
+        "test/unit/narration-guard.test.ts"
+      ]
+    },
+    {
+      "id": "19",
+      "title": "The shift and its supervisor",
+      "file": "19-shift-and-supervisor.md",
+      "writes": [
+        "src/shift/shift.ts",
+        "src/shift/supervisor.ts"
+      ],
+      "tests": [
+        "test/e2e/shift.test.ts"
+      ]
+    },
+    {
+      "id": "20",
+      "title": "The command line",
+      "file": "20-command-line.md",
+      "writes": [
+        "src/cli.ts",
+        "src/doctor.ts",
+        "bin/alibi.mjs"
+      ],
+      "tests": [
+        "test/unit/doctor.test.ts",
+        "test/e2e/cli.test.ts",
+        "test/e2e/plug.test.ts"
+      ]
+    }
+  ]
+}

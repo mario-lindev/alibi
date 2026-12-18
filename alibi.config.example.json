@@ -1,0 +1,34 @@
+{
+  "target": {
+    "repo": "your-name/your-repo",
+    "path": "../your-repo",
+    "defaultBranch": "main",
+    "testCommand": ["npm", "test"],
+    "installCommand": ["npm", "ci"]
+  },
+  "sonar": {
+    "hostUrl": "https://sonarcloud.io",
+    "organization": "your-sonar-organization",
+    "projectKey": "your-name_your-repo",
+    "tokenEnv": "SONAR_TOKEN"
+  },
+  "tirion": { "extraArgs": ["--allow-network=registry.npmjs.org"] },
+  "model": { "spec": "tirion" },
+  "chores": { "sonar-debt": true, "deps": true, "flaky": false, "triage": true },
+  "law": {
+    "merge": "auto",
+    "maxJobsPerShift": 40,
+    "maxAttempts": 2,
+    "maxChangedFiles": 4,
+    "maxChangedLines": 120,
+    "maxEffortMin": 30,
+    "allowSeverities": ["INFO", "MINOR", "MAJOR"],
+    "allowTypes": ["CODE_SMELL", "BUG"],
+    "allowRules": [],
+    "denyRules": [],
+    "protectedPaths": [".github/", "LICENSE", ".env"],
+    "allowLabels": ["bug", "enhancement", "documentation", "question"]
+  },
+  "shift": { "hours": 8, "patrolMinutes": 20, "heartbeatMinutes": 10, "pauseBetweenJobsSec": 20 },
+  "report": { "voice": true }
+}

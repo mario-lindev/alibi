@@ -1,0 +1,48 @@
+{
+  "name": "alibi",
+  "version": "0.1.0",
+  "description": "Alibi: the night shift that can prove what it did. Omega agents hand every code change to Tirion, nothing merges until SonarQube passes it, and every step leaves a receipt.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "bin": {
+    "alibi": "./bin/alibi.mjs"
+  },
+  "scripts": {
+    "alibi": "node bin/alibi.mjs",
+    "start": "node bin/alibi.mjs start",
+    "demo": "node bin/alibi.mjs demo",
+    "status": "node bin/alibi.mjs status",
+    "verify": "node bin/alibi.mjs verify",
+    "report": "node bin/alibi.mjs report",
+    "doctor": "node bin/alibi.mjs doctor",
+    "build:tirion": "node build/tirion-build.mjs",
+    "build:status": "node build/tirion-build.mjs status",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "eslint .",
+    "test": "node --test --test-concurrency=1 \"test/**/*.test.ts\"",
+    "test:unit": "node --test \"test/unit/**/*.test.ts\"",
+    "test:e2e": "node --test --test-concurrency=1 \"test/e2e/**/*.test.ts\"",
+    "test:coverage": "mkdir -p coverage && node --test --test-concurrency=1 --experimental-test-coverage --test-coverage-include=\"src/**\" --test-coverage-include=\"bin/**\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"test/**/*.test.ts\"",
+    "check": "npm run typecheck && npm run lint && npm test"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.5.0",
+    "@future-agi/omega-memory": "1.5.0",
+    "@future-agi/omega-sdk": "1.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "eslint": "10.17.0",
+    "eslint-plugin-sonarjs": "4.2.3",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "8.76.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mario-lindev/alibi.git"
+  }
+}
